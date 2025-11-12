@@ -17,11 +17,12 @@ def split_nodes_delimiter(old_nodes, delimiter, text_type):
         split_node_text = node.text.split(delimiter)
         first_item_is_delimited = node.text.startswith(delimiter)
         for i in range(len(split_node_text)):
-            item_is_delimited = (i % 2 == 0) or (i % 2 == 1 and first_item_is_delimited)
+            item_is_delimited = (i % 2 == 1) or (i % 2 == 0 and first_item_is_delimited)
             if item_is_delimited and split_node_text[i] != "":
-                new_nodes.append(TextNode(split_node_text[i], TextType.PLAIN))
-            elif split_node_text[i] != "":
                 new_nodes.append(TextNode(split_node_text[i], text_type))
+            elif split_node_text[i] != "":
+                new_nodes.append(TextNode(split_node_text[i], TextType.PLAIN))                
+
 
     return new_nodes
 
